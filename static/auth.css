@@ -1,0 +1,31 @@
+/* Estilos adicionales para el acceso; no reemplaza styles.css. */
+[hidden] { display: none !important; }
+.pagina-login { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f3f6fb; color: #14243b; font-family: Arial, Helvetica, sans-serif; }
+.login-tarjeta { width: min(390px, calc(100% - 48px)); padding: 38px 34px 28px; border: 1px solid #e0e7f0; border-radius: 16px; background: white; box-shadow: 0 16px 45px rgba(22, 43, 82, .09); }
+.logo-romeros { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 11px; background: #1f4e94; color: white; font-weight: 800; font-size: 25px; }
+.login-tarjeta h1 { font-size: 21px; letter-spacing: 1.4px; margin: 18px 0 4px; }
+.login-tarjeta > p { margin: 0 0 26px; color: #64748b; font-size: 14px; }
+.login-tarjeta h2 { font-size: 19px; margin-bottom: 19px; }
+.login-tarjeta form { display: flex; flex-direction: column; gap: 9px; }
+.login-tarjeta label { font-size: 13px; font-weight: 600; }
+.login-tarjeta input { padding: 12px 13px; border: 1px solid #bfcbdc; border-radius: 8px; font-size: 15px; margin-bottom: 9px; }
+.login-tarjeta input:focus { outline: 2px solid #9dbaf1; border-color: #2563eb; }
+.login-tarjeta button { background: #2563eb; color: white; padding: 12px; font-weight: 600; border: 0; border-radius: 8px; cursor: pointer; }
+.login-tarjeta button:disabled { opacity: .65; cursor: wait; }
+.login-tarjeta small { display: block; margin-top: 16px; text-align: center; color: #64748b; }
+.mensaje-login { min-height: 1.3em; color: #dc2626 !important; margin: 12px 0 0 !important; }
+.usuario-sidebar { margin-top: 24px; padding: 14px 0; display: flex; flex-direction: column; gap: 7px; color: inherit; border-top: 1px solid rgba(127, 145, 169, .4); }
+.usuario-sidebar small { opacity: .8; }
+.boton-salir { padding: 9px 12px; text-align: left; border: 1px solid #a6b4c8; color: inherit; background: transparent; border-radius: 7px; cursor: pointer; }
+.boton-salir:hover { background: rgba(127, 145, 169, .15); }
+.login-brand {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}

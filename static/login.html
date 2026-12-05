@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROMERO'S | Iniciar sesión</title>
+    <link rel="icon" type="image/png" href="/static/gallito.png">
+    <link rel="stylesheet" href="/static/auth.css">
+    <script src="/static/login.js?v=apf3-3" defer></script>
+</head>
+
+<body class="pagina-login">
+    <main class="login-tarjeta">
+        <div class="login-brand">
+    <img src="/static/gallito.png?v=1" alt="Logo Romero's" class="login-logo">
+    <h1>ROMERO'S</h1>
+    <p>Control de inventarios</p>
+</div>
+        <p>Control de inventarios</p>
+        <h2>Iniciar sesión</h2>
+        <form id="form-login">
+            <label for="usuario">Usuario</label>
+            <input id="usuario" name="usuario" autocomplete="username" required minlength="3">
+            <label for="contrasena">Contraseña</label>
+            <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+            <button type="submit" id="entrar">Ingresar</button>
+        </form>
+        <p class="mensaje-login" id="mensaje-login" role="status" aria-live="polite"></p>
+        <small>Acceso interno de personal autorizado</small>
+    </main>
+</body>
+</html>

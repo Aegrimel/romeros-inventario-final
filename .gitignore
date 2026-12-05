@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.romeros_jwt_secret
+romeros.db
+romeros.db-*
+*.sqlite
+*.sqlite3
+backups/

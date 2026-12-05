@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123829">
+  <title>ROMERO'S · Gestión de inventarios</title>
+  <link rel="icon" href="/static/gallito.png" type="image/png">
+  <link rel="stylesheet" href="/static/styles.css?v=romeros-final-2">
+  <script src="/static/app.js?v=romeros-final-2" defer></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Navegación principal">
+    <div class="brand"><img src="/static/gallito.png" alt="Gallito ROMERO'S" class="brand-logo"><div><strong>ROMERO'S</strong><small>Gestión de inventarios</small></div></div>
+    <div class="nav-caption">OPERACIONES</div>
+    <nav class="nav-main" id="navegacion">
+      <button class="nav-link active" type="button" data-view="resumen"><span class="nav-symbol">▦</span> Resumen</button>
+      <button class="nav-link" type="button" data-view="inventario"><span class="nav-symbol">▤</span> Inventario</button>
+      <button class="nav-link" type="button" data-view="movimientos"><span class="nav-symbol">⇄</span> Movimientos</button>
+      <button class="nav-link" type="button" data-view="reservas"><span class="nav-symbol">◫</span> Reservas</button>
+      <button class="nav-link" type="button" data-view="entregas"><span class="nav-symbol">⇥</span> Entregas</button>
+      <div class="nav-caption nav-caption-inner">GESTIÓN</div>
+      <button class="nav-link" type="button" data-view="conciliacion"><span class="nav-symbol">◎</span> Conciliación</button>
+      <button class="nav-link" type="button" data-view="historial"><span class="nav-symbol">◷</span> Historial</button>
+      <button class="nav-link" type="button" data-view="catalogos"><span class="nav-symbol">◈</span> Productos y almacenes</button>
+      <button class="nav-link" type="button" data-view="reportes"><span class="nav-symbol">▥</span> Reportes</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user"><span class="user-avatar" aria-hidden="true">R</span><div><strong id="usuario-actual">Cargando...</strong><small id="rol-actual">Verificando sesión</small></div></div>
+      <button class="logout" type="button" id="cerrar-sesion">Cerrar sesión <span>↗</span></button>
+    </div>
+  </aside>
+
+  <main class="contenido" id="contenido-principal" hidden>
+    <header class="topbar">
+      <div class="topbar-title"><div class="crumb">ROMERO'S <span> / </span> <span id="seccion-actual">Resumen</span></div><h1 id="titulo-seccion">Resumen general</h1><p id="subtitulo-seccion">Indicadores actualizados desde el inventario.</p></div>
+      <div class="top-actions"><span class="status-chip"><span class="status-dot"></span> Sistema operativo</span><button id="btn-actualizar" type="button" class="btn btn-outline">↻ Actualizar</button></div>
+    </header>
+    <div class="data-banner">Datos de existencias del corte facilitado por la empresa. <strong>Pedidos de reserva: ejemplos de demostración.</strong> Presentaciones no confirmadas: «Sin especificar».</div>
+    <div class="page-notice" id="aviso-global" role="status" hidden></div>
+
+    <section class="view" id="vista-resumen" data-title="Resumen general" data-subtitle="Indicadores actualizados desde el inventario.">
+      <div class="welcome"><div><span class="eyebrow">CONTROL OPERATIVO · CORTE DE INVENTARIO</span><h2>Tu inventario, de un vistazo.</h2><p>Consulta existencias, reservas y pedidos pendientes en un solo lugar. Las reservas precargadas son simuladas.</p></div><button type="button" class="btn btn-light" data-go="movimientos">Registrar movimiento ↗</button></div>
+      <div class="kpis">
+        <article class="kpi"><span class="kpi-label">Stock físico <i class="kpi-icon">▣</i></span><strong id="fisico">—</strong><small>sacos en almacenes</small></article>
+        <article class="kpi"><span class="kpi-label">Stock reservado <i class="kpi-icon">◫</i></span><strong id="reservado">—</strong><small>sacos comprometidos</small></article>
+        <article class="kpi kpi-green"><span class="kpi-label">Stock disponible <i class="kpi-icon">✓</i></span><strong id="disponible">—</strong><small>sacos para venta</small></article>
+        <article class="kpi"><span class="kpi-label">Pedidos pendientes <i class="kpi-icon">⇥</i></span><strong id="pedidos-pendientes">—</strong><small>pedidos con saldo</small></article>
+      </div>
+      <div class="chart-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Inventario por almacén</h3><p>Comparación de sacos físicos y reservados</p></div><span class="soft-tag">En tiempo real</span></div><div id="grafico-almacenes" class="chart-bars" aria-label="Gráfico de existencias por almacén"></div><div class="chart-legend"><span><i class="legend-dot physical"></i> Físico</span><span><i class="legend-dot reserved"></i> Reservado</span></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Estado de disponibilidad</h3><p>Proporción sobre el stock físico total</p></div></div><div class="donut-wrap"><div id="donut-stock" class="donut" role="img" aria-label="Distribución de stock disponible y reservado"><div><strong id="porcentaje-disponible">—</strong><small>disponible</small></div></div><div class="donut-details"><div><i class="legend-dot green"></i><span>Disponible</span><strong id="detalle-disponible">0</strong></div><div><i class="legend-dot reserved"></i><span>Reservado</span><strong id="detalle-reservado">0</strong></div></div></div></article>
+      </div>
+      <article class="panel"><div class="panel-heading"><div><h3>Pedidos recientes</h3><p>Últimos pedidos registrados</p></div><button class="text-button" data-go="entregas" type="button">Ver pedidos →</button></div><div class="table-scroll"><table><thead><tr><th>Pedido</th><th>Producto</th><th>Almacén</th><th>Saldo</th><th>Estado</th></tr></thead><tbody id="tabla-resumen-pedidos"></tbody></table></div></article>
+    </section>
+
+    <section class="view" id="vista-inventario" data-title="Inventario" data-subtitle="Existencias por producto y almacén." hidden>
+      <article class="panel"><div class="panel-heading"><div><h3>Existencias actuales</h3><p>Stock físico, reservado y disponible en sacos</p></div><span class="soft-tag" id="conteo-inventario">0 registros</span></div><div class="toolbar"><label><span>Buscar producto o almacén</span><input id="buscar-inventario" type="search" placeholder="Buscar en el inventario..."></label><label><span>Almacén</span><select id="filtro-almacen"><option value="">Todos los almacenes</option></select></label></div><div class="table-scroll"><table><thead><tr><th>Almacén</th><th>Producto</th><th>Presentación</th><th class="number">Físico</th><th class="number">Reservado</th><th class="number">Disponible</th></tr></thead><tbody id="tabla-inventario"></tbody></table></div></article>
+    </section>
+
+    <section class="view" id="vista-movimientos" data-title="Movimientos" data-subtitle="Registro de entradas y salidas físicas de mercadería." hidden>
+      <article class="panel panel-form"><div class="panel-heading"><div><h3>Nuevo movimiento de inventario</h3><p>Selecciona el producto y el almacén de origen o destino.</p></div></div><form id="form-movimiento" class="form-grid"><label>Operación<select id="tipo" required><option value="ingresos">Ingreso de sacos</option><option value="salidas">Salida directa</option></select></label><label>Producto<select id="producto" required></select></label><label>Almacén<select id="almacen" required></select></label><label>Cantidad de sacos<input id="cantidad" type="number" min="1" step="1" required placeholder="Ej. 25"></label><label class="full">Referencia<input id="referencia" maxlength="100" placeholder="Ej. GUIA-001"></label><div class="form-actions"><button class="btn btn-primary" type="submit">Guardar movimiento</button></div></form><p id="mensaje" role="status" class="form-message"></p></article>
+      <div class="tip-box"><strong>Regla de disponibilidad</strong><p>Las salidas directas no pueden consumir unidades reservadas para pedidos. Una entrega de un pedido debe registrarse en el módulo Entregas.</p></div>
+    </section>
+
+    <section class="view" id="vista-reservas" data-title="Reservas" data-subtitle="Separa mercadería para pedidos sin descontar el stock físico." hidden>
+      <article class="panel panel-form"><div class="panel-heading"><div><h3>Crear reserva</h3><p>La reserva disminuye el stock disponible, no el físico.</p></div></div><form id="form-reserva" class="form-grid"><label>Producto<select id="res-producto" required></select></label><label>Almacén<select id="res-almacen" required></select></label><label>Cantidad de sacos<input id="res-cantidad" type="number" min="1" step="1" required placeholder="Ej. 40"></label><label>Referencia<input id="res-referencia" maxlength="100" placeholder="Ej. PED-001"></label><div class="form-actions"><button class="btn btn-primary" type="submit">Crear reserva</button></div></form><p id="mensaje-reserva" role="status" class="form-message"></p></article>
+    </section>
+
+    <section class="view" id="vista-entregas" data-title="Entregas parciales" data-subtitle="Control de despachos y saldos pendientes por pedido." hidden>
+      <article class="panel panel-form"><div class="panel-heading"><div><h3>Registrar entrega</h3><p>Una entrega reduce el stock físico y el saldo reservado del pedido.</p></div></div><form id="form-entrega" class="form-grid"><label>Pedido<select id="ent-pedido" required></select></label><label>Cantidad a entregar<input id="ent-cantidad" type="number" min="1" step="1" required placeholder="Ej. 10"></label><div class="form-actions"><button class="btn btn-primary" type="submit">Registrar entrega</button></div></form><p id="mensaje-entrega" role="status" class="form-message"></p></article>
+      <article class="panel"><div class="panel-heading"><div><h3>Seguimiento de pedidos</h3><p>Reservas, unidades entregadas y saldos</p></div></div><div class="table-scroll"><table><thead><tr><th>Pedido</th><th>Producto</th><th>Almacén</th><th class="number">Reservado</th><th class="number">Entregado</th><th class="number">Pendiente</th></tr></thead><tbody id="tabla-pedidos"></tbody></table></div></article>
+    </section>
+
+    <section class="view" id="vista-catalogos" data-title="Productos y almacenes" data-subtitle="Mantén actualizados los catálogos utilizados en el inventario." hidden>
+      <div class="catalog-grid"><article class="panel"><div class="panel-heading"><div><h3>Productos</h3><p>Marcas y presentaciones</p></div></div><form id="form-producto" class="catalog-form admin-only"><label>Nombre del producto<input id="nuevo-producto" minlength="2" maxlength="120" required placeholder="Ej. Arroz nacional extra"></label><label>Presentación<select id="nueva-presentacion"><option value="">Sin especificar</option><option value="24.5">24,5 kg</option><option value="49">49 kg</option><option value="50">50 kg</option></select></label><button class="btn btn-primary" type="submit">Añadir producto</button></form><p id="mensaje-producto" class="form-message" role="status"></p><div class="table-scroll"><table><thead><tr><th>Producto</th><th>Presentación</th></tr></thead><tbody id="tabla-productos"></tbody></table></div></article>
+      <article class="panel"><div class="panel-heading"><div><h3>Almacenes</h3><p>Ubicaciones operativas</p></div></div><form id="form-almacen" class="catalog-form admin-only"><label>Nombre del almacén<input id="nuevo-almacen" minlength="2" maxlength="120" required placeholder="Ej. Almacén principal"></label><button class="btn btn-primary" type="submit">Añadir almacén</button></form><p id="mensaje-almacen" class="form-message" role="status"></p><div class="table-scroll"><table><thead><tr><th>Almacén</th></tr></thead><tbody id="tabla-almacenes"></tbody></table></div></article></div>
+    </section>
+
+    <section class="view" id="vista-conciliacion" data-title="Conciliación diaria" data-subtitle="Compara el conteo físico con el stock registrado antes de aprobar un ajuste." hidden>
+      <div class="tip-box" style="margin-bottom:20px;max-width:none"><strong>Control de diferencias</strong><p>Registrar un conteo no cambia las existencias. Si hay una diferencia, un administrador puede aprobar un ajuste o descartarlo. Los ajustes no pueden consumir stock ya reservado.</p></div>
+      <article class="panel panel-form"><div class="panel-heading"><div><h3>Registrar conteo físico</h3><p>Introduce la cantidad observada para una marca en un almacén.</p></div></div>
+        <form id="form-conteo" class="form-grid">
+          <label>Producto<select id="conteo-producto" required></select></label>
+          <label>Almacén<select id="conteo-almacen" required></select></label>
+          <label>Sacos contados<input id="conteo-cantidad" type="number" min="0" required placeholder="Cantidad verificada"></label>
+          <label>Observación<input id="conteo-observacion" maxlength="240" placeholder="Ej. Conteo de cierre"></label>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">Registrar conteo</button></div>
+        </form><p class="form-message" id="mensaje-conteo" role="status"></p>
+      </article>
+      <article class="panel"><div class="panel-heading"><div><h3>Conteos y diferencias</h3><p>Seguimiento de revisiones y ajustes</p></div></div>
+        <div class="table-scroll"><table><thead><tr><th>Fecha</th><th>Producto</th><th>Almacén</th><th class="number">Teórico</th><th class="number">Contado</th><th class="number">Dif.</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="tabla-conteos"></tbody></table></div>
+      </article>
+    </section>
+
+    <section class="view" id="vista-historial" data-title="Historial de movimientos" data-subtitle="Seguimiento y trazabilidad de entradas, salidas, entregas y ajustes." hidden>
+      <article class="panel"><div class="panel-heading"><div><h3>Movimientos registrados</h3><p>Las filas de corte inicial reflejan el inventario proporcionado; los demás registros proceden de operaciones del sistema.</p></div><span class="soft-tag" id="cantidad-historial">0 movimientos</span></div>
+        <div class="toolbar"><label><span>Buscar producto, almacén o referencia</span><input id="buscar-historial" type="search" placeholder="Buscar movimiento..."></label><label><span>Tipo</span><select id="filtro-tipo-historial"><option value="">Todos</option><option value="inicial">Corte inicial</option><option value="ingreso">Ingreso</option><option value="salida">Salida</option><option value="entrega">Entrega</option><option value="ajuste">Ajuste</option></select></label></div>
+        <div class="table-scroll"><table><thead><tr><th>Fecha</th><th>Operación</th><th>Producto</th><th>Almacén</th><th class="number">Sacos</th><th>Referencia</th><th>Usuario</th></tr></thead><tbody id="tabla-historial"></tbody></table></div>
+      </article>
+    </section>
+
+    <section class="view" id="vista-reportes" data-title="Reportes" data-subtitle="Resumen de existencias calculado con los registros actuales." hidden>
+      <article class="panel"><div class="panel-heading"><div><h3>Existencias por producto</h3><p>Comparación de sacos físicos y reservados</p></div><button type="button" id="exportar-csv" class="btn btn-outline">↓ Exportar CSV</button></div><div id="grafico-productos" class="chart-bars" aria-label="Gráfico de existencias por producto"></div><div class="chart-legend"><span><i class="legend-dot physical"></i> Físico</span><span><i class="legend-dot reserved"></i> Reservado</span></div></article>
+      <article class="panel"><div class="panel-heading"><div><h3>Detalle por producto y almacén</h3><p>Exportable a Excel mediante CSV</p></div></div><div class="table-scroll"><table><thead><tr><th>Producto</th><th>Almacén</th><th class="number">Físico</th><th class="number">Reservado</th><th class="number">Disponible</th></tr></thead><tbody id="tabla-reporte"></tbody></table></div></article>
+      <div class="tip-box"><strong>Acerca de este reporte</strong><p>Los datos corresponden al inventario actual. La evolución por fechas y el historial de movimientos se incorporarán al habilitar consultas históricas en la API.</p></div>
+    </section>
+  </main>
+</body>
+</html>
